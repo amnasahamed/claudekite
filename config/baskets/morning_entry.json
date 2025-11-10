@@ -1,0 +1,37 @@
+{
+  "basket_id": "morning_entry_001",
+  "basket_name": "Morning Entry Strategy",
+  "description": "Execute market entries at market open",
+  "schedule_type": "daily",
+  "execution_time": "09:15:30",
+  "enabled": true,
+  "dry_run": false,
+  "pre_alert": true,
+  "pre_alert_minutes": 5,
+  "orders": [
+    {
+      "tradingsymbol": "RELIANCE",
+      "exchange": "NSE",
+      "transaction_type": "BUY",
+      "quantity": 10,
+      "order_type": "MARKET",
+      "product": "MIS"
+    },
+    {
+      "tradingsymbol": "TCS",
+      "exchange": "NSE",
+      "transaction_type": "BUY",
+      "quantity": 5,
+      "order_type": "MARKET",
+      "product": "MIS"
+    },
+    {
+      "tradingsymbol": "INFY",
+      "exchange": "NSE",
+      "transaction_type": "BUY",
+      "quantity": 15,
+      "order_type": "MARKET",
+      "product": "MIS"
+    }
+  ]
+}

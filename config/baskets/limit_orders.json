@@ -1,0 +1,40 @@
+{
+  "basket_id": "limit_orders_001",
+  "basket_name": "Limit Order Basket",
+  "description": "Place limit orders at specific price points",
+  "schedule_type": "daily",
+  "execution_time": "09:30:00",
+  "enabled": false,
+  "dry_run": true,
+  "pre_alert": true,
+  "pre_alert_minutes": 5,
+  "orders": [
+    {
+      "tradingsymbol": "SBIN",
+      "exchange": "NSE",
+      "transaction_type": "BUY",
+      "quantity": 20,
+      "order_type": "LIMIT",
+      "price": 550.50,
+      "product": "CNC"
+    },
+    {
+      "tradingsymbol": "HDFCBANK",
+      "exchange": "NSE",
+      "transaction_type": "BUY",
+      "quantity": 10,
+      "order_type": "LIMIT",
+      "price": 1500.00,
+      "product": "CNC"
+    },
+    {
+      "tradingsymbol": "ICICIBANK",
+      "exchange": "NSE",
+      "transaction_type": "BUY",
+      "quantity": 15,
+      "order_type": "LIMIT",
+      "price": 900.00,
+      "product": "CNC"
+    }
+  ]
+}

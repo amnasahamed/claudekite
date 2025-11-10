@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  claudekite:
+    build: .
+    container_name: claudekite
+    ports:
+      - "8000:8000"  # API
+      - "8001:8001"  # WebSocket
+      - "9090:9090"  # Metrics
+    environment:
+      - APP_ENV=production
+      - DATABASE_URL=postgresql+asyncpg://claudekite:claudekite@postgres:5432/claudekite
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+    networks:
+      - claudekite-network
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: claudekite-postgres
+    environment:
+      - POSTGRES_DB=claudekite
+      - POSTGRES_USER=claudekite
+      - POSTGRES_PASSWORD=claudekite
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    networks:
+      - claudekite-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: claudekite-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    networks:
+      - claudekite-network
+
+volumes:
+  postgres-data:
+  redis-data:
+
+networks:
+  claudekite-network:
+    driver: bridge

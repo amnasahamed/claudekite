@@ -1,0 +1,30 @@
+{
+  "basket_id": "stop_loss_001",
+  "basket_name": "Stop Loss Protection",
+  "description": "Place stop loss orders for existing positions",
+  "schedule_type": "daily",
+  "execution_time": "09:20:00",
+  "enabled": false,
+  "dry_run": true,
+  "pre_alert": false,
+  "orders": [
+    {
+      "tradingsymbol": "NIFTY23DEC23000CE",
+      "exchange": "NFO",
+      "transaction_type": "SELL",
+      "quantity": 50,
+      "order_type": "SL-M",
+      "trigger_price": 45.00,
+      "product": "MIS"
+    },
+    {
+      "tradingsymbol": "BANKNIFTY23DEC45000PE",
+      "exchange": "NFO",
+      "transaction_type": "SELL",
+      "quantity": 25,
+      "order_type": "SL-M",
+      "trigger_price": 100.00,
+      "product": "MIS"
+    }
+  ]
+}
