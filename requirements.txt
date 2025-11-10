@@ -1,0 +1,18 @@
+# Zerodha Circuit Trading Automation - Dependencies
+
+# Core dependency - Zerodha Kite Connect API
+kiteconnect>=4.2.0
+
+# Note: All other dependencies are Python standard library
+# - tkinter (usually comes with Python)
+# - threading
+# - queue
+# - json
+# - logging
+# - datetime
+# - urllib
+
+# If tkinter is not available on Linux, install with:
+# Ubuntu/Debian: sudo apt-get install python3-tk
+# Fedora: sudo dnf install python3-tkinter
+# Arch: sudo pacman -S tk
